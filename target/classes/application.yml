@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: snippethub
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/snippethub
+    username: snippethub
+    password: snippethub
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    # schema.sql'in Hibernate tablo olusturmasindan SONRA calismasi icin gerekli
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+server:
+  port: 8080
+
+jwt:
+  secret: "change-this-super-secret-key-in-production-please-0123456789"
+  expiration-ms: 86400000
+
+logging:
+  level:
+    org.springframework.modulith: DEBUG
+    com.snippethub: DEBUG

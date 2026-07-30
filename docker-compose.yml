@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: snippethub-postgres
+    environment:
+      POSTGRES_DB: snippethub
+      POSTGRES_USER: snippethub
+      POSTGRES_PASSWORD: snippethub
+    ports:
+      - "5432:5432"
+    volumes:
+      - snippethub-pg-data:/var/lib/postgresql/data
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    container_name: snippethub-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - snippethub-es-data:/usr/share/elasticsearch/data
+
+volumes:
+  snippethub-pg-data:
+  snippethub-es-data:
